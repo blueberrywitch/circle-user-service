@@ -1,0 +1,99 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-user-profiles
+      author: circle
+      changes:
+        - createTable:
+            tableName: user_profiles
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: username
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_user_profiles_username
+              - column:
+                  name: display_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: display_name_lower
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: bio
+                  type: varchar(500)
+              - column:
+                  name: avatar_url
+                  type: varchar(1000)
+              - column:
+                  name: phone
+                  type: varchar(20)
+              - column:
+                  name: default_privacy
+                  type: varchar(20)
+                  defaultValue: 'FRIENDS'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subscription_plan
+                  type: varchar(20)
+                  defaultValue: 'FREE'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subscription_expires_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: version
+                  type: bigint
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: user_profiles
+            indexName: idx_user_profiles_username
+            columns:
+              - column:
+                  name: username
+            unique: true
+        - createIndex:
+            tableName: user_profiles
+            indexName: idx_user_profiles_display_name_lower
+            columns:
+              - column:
+                  name: display_name_lower
+        - createIndex:
+            tableName: user_profiles
+            indexName: idx_user_profiles_phone
+            columns:
+              - column:
+                  name: phone

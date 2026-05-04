@@ -1,0 +1,77 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-circles
+      author: circle
+      changes:
+        - createTable:
+            tableName: circles
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: owner_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: emoji
+                  type: varchar(10)
+              - column:
+                  name: circle_type
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sort_order
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: circles
+            baseColumnNames: owner_id
+            referencedTableName: user_profiles
+            referencedColumnNames: id
+            constraintName: fk_circles_owner
+        - addUniqueConstraint:
+            tableName: circles
+            columnNames: owner_id, name
+            constraintName: uq_circles_owner_name
+        - createIndex:
+            tableName: circles
+            indexName: idx_circles_owner_id
+            columns:
+              - column:
+                  name: owner_id
+        - createIndex:
+            tableName: circles
+            indexName: idx_circles_owner_type
+            columns:
+              - column:
+                  name: owner_id
+              - column:
+                  name: circle_type

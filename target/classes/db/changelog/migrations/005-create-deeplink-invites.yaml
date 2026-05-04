@@ -1,0 +1,78 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-deeplink-invites
+      author: circle
+      changes:
+        - createTable:
+            tableName: deeplink_invites
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: code
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_deeplink_invites_code
+              - column:
+                  name: inviter_user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: expires_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: used
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: used_by_user_id
+                  type: uuid
+              - column:
+                  name: used_at
+                  type: timestamp with time zone
+              - column:
+                  name: version
+                  type: bigint
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: deeplink_invites
+            indexName: idx_deeplink_invites_code
+            columns:
+              - column:
+                  name: code
+            unique: true
+        - createIndex:
+            tableName: deeplink_invites
+            indexName: idx_deeplink_invites_inviter
+            columns:
+              - column:
+                  name: inviter_user_id
+        - createIndex:
+            tableName: deeplink_invites
+            indexName: idx_deeplink_invites_expires_at
+            columns:
+              - column:
+                  name: expires_at

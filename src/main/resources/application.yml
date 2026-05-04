@@ -1,0 +1,66 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/users_db
+    username: circle
+    password: circle_secret
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: public
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: circle
+    password: circle_secret
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 1000
+          multiplier: 2
+          max-attempts: 3
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000
+
+circle:
+  jwt:
+    secret: ${JWT_SECRET:circle-dev-secret-key-minimum-32-characters-long}
+  user:
+    free-custom-circle-limit: 3
+    invite-expiration: 7d
+    deeplink-base-url: ${DEEPLINK_BASE_URL:https://circle.app/invite/}
+  storage-endpoint: ${S3_ENDPOINT:http://localhost:9000}
+  storage-access-key: ${S3_ACCESS_KEY:minioadmin}
+  storage-secret-key: ${S3_SECRET_KEY:minioadmin}
+  storage-bucket: ${S3_BUCKET:circle-photos}
+  storage-region: ${S3_REGION:us-east-1}
+  storage-public-endpoint: ${S3_PUBLIC_ENDPOINT:http://localhost:9000}
+  max-photo-size-bytes: ${CIRCLE_PHOTO_MAX_BYTES:5242880}
+
+spring.servlet.multipart:
+  max-file-size: 10MB
+  max-request-size: 10MB
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

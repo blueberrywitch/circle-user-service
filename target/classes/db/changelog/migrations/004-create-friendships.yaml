@@ -1,0 +1,74 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-friendships
+      author: circle
+      changes:
+        - createTable:
+            tableName: friendships
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: friend_user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: initiator_user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: friendships
+            columnNames: user_id, friend_user_id
+            constraintName: uq_friendships_pair
+        - createIndex:
+            tableName: friendships
+            indexName: idx_friendships_user_id
+            columns:
+              - column:
+                  name: user_id
+        - createIndex:
+            tableName: friendships
+            indexName: idx_friendships_friend_user_id
+            columns:
+              - column:
+                  name: friend_user_id
+        - createIndex:
+            tableName: friendships
+            indexName: idx_friendships_user_status
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: status

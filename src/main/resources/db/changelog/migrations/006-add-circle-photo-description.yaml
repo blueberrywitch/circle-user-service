@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-add-circle-photo-description
+      author: circle
+      changes:
+        - addColumn:
+            tableName: circles
+            columns:
+              - column:
+                  name: photo_url
+                  type: varchar(1000)
+              - column:
+                  name: description
+                  type: varchar(500)

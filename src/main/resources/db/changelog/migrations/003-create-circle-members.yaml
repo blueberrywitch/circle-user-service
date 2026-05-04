@@ -1,0 +1,63 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-circle-members
+      author: circle
+      changes:
+        - createTable:
+            tableName: circle_members
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: circle_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: friend_user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: circle_members
+            baseColumnNames: circle_id
+            referencedTableName: circles
+            referencedColumnNames: id
+            constraintName: fk_circle_members_circle
+            onDelete: CASCADE
+        - addUniqueConstraint:
+            tableName: circle_members
+            columnNames: circle_id, friend_user_id
+            constraintName: uq_circle_members_circle_friend
+        - createIndex:
+            tableName: circle_members
+            indexName: idx_circle_members_circle_id
+            columns:
+              - column:
+                  name: circle_id
+        - createIndex:
+            tableName: circle_members
+            indexName: idx_circle_members_friend_user_id
+            columns:
+              - column:
+                  name: friend_user_id
